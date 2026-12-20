@@ -1,0 +1,36 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Maven build output
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Application logs
+*.log
+logs/
+
+# Local database files
+data/
+*.mv.db
+*.trace.db
+
+# Java crash reports
+hs_err_pid*
+replay_pid*
+
+# draw.io temporary files
+*.drawio.bkp
+*.drawio.dtmp

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Performance Journal</title>
+    <link rel="stylesheet" href="/journal.css">
+    <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+    <div class="bar">
+        <strong class="brand">Performance Journal</strong>
+        <span id="name"></span>
+        <form action="/logout" method="post">
+            <input id="token" type="hidden">
+            <button type="submit" class="quiet">Sign out</button>
+        </form>
+    </div>
+    <nav aria-label="Workspace">
+        <button data-tab="plan">My plan</button>
+        <button data-tab="sent">Sent to coach</button>
+        <button data-tab="feedback">Feedback</button>
+        <button data-tab="team">My coachees</button>
+        <button data-tab="notices">Notifications</button>
+        <button data-tab="profile">Profile</button>
+        <button data-tab="admin" hidden>Administration</button>
+    </nav>
+</header>
+<main>
+    <div class="bar" id="heading">
+        <h1 id="title">My plan</h1>
+        <label id="yearLabel">Year <select id="year"></select></label>
+        <button id="print" class="quiet">Print / Save PDF</button>
+    </div>
+    <p id="status" role="status">Loading your workspace…</p>
+    <div id="content"></div>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+    <form id="editForm">
+        <h2 id="editorTitle"></h2>
+        <div id="fields"></div>
+        <div class="bar">
+            <button type="button" class="quiet" id="cancel">Cancel</button>
+            <button type="submit">Save draft</button>
+        </div>
+        <p id="formError" role="alert"></p>
+    </form>
+</dialog>
+</body>
+</html>

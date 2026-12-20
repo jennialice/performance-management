@@ -1,0 +1,36 @@
+name: performance-journal
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a database password}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    volumes:
+      - journal-db:/var/lib/postgresql/data
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?Set a Keycloak admin password}
+      JOURNAL_CLIENT_SECRET: ${JOURNAL_CLIENT_SECRET:?Set an application client secret}
+      DEMO_ALICE_PASSWORD: ${DEMO_ALICE_PASSWORD:?Set DEMO_ALICE_PASSWORD in .env}
+      DEMO_BOB_PASSWORD: ${DEMO_BOB_PASSWORD:?Set DEMO_BOB_PASSWORD in .env}
+      DEMO_CAROL_PASSWORD: ${DEMO_CAROL_PASSWORD:?Set DEMO_CAROL_PASSWORD in .env}
+      DEMO_ADMINISTRATOR_PASSWORD: ${DEMO_ADMINISTRATOR_PASSWORD:?Set DEMO_ADMINISTRATOR_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - journal-logins:/opt/keycloak/data
+      - type: bind
+        source: ./local
+        target: /opt/keycloak/data/import
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  journal-db:
+  journal-logins:
